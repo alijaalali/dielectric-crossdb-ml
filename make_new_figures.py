@@ -106,6 +106,28 @@ def fig_sensitivity_cone():
     save(fig, "fig8_sensitivity_cone")
 
 
+MODEL_CATEGORY = {
+    "XGBoost": "Gradient-boosted trees", "LightGBM": "Gradient-boosted trees",
+    "CatBoost": "Gradient-boosted trees", "GradientBoosting": "Gradient-boosted trees",
+    "AdaBoost": "Gradient-boosted trees",
+    "RandomForest": "Bagged / randomized trees", "ExtraTrees": "Bagged / randomized trees",
+    "Bagging": "Bagged / randomized trees", "DecisionTree": "Bagged / randomized trees",
+    "SVR": "Kernel & instance-based", "kNN": "Kernel & instance-based",
+    "GaussianProcess": "Kernel & instance-based",
+    "Ridge": "Linear / Bayesian / latent-variable", "Lasso": "Linear / Bayesian / latent-variable",
+    "ElasticNet": "Linear / Bayesian / latent-variable",
+    "BayesianRidge": "Linear / Bayesian / latent-variable", "PLS": "Linear / Bayesian / latent-variable",
+    "MLP": "Neural networks", "DeepMLP": "Neural networks",
+}
+CATEGORY_STYLE = {
+    "Gradient-boosted trees": ("#2166ac", "o"),
+    "Bagged / randomized trees": ("#1a9850", "s"),
+    "Kernel & instance-based": ("#e08214", "^"),
+    "Linear / Bayesian / latent-variable": ("#762a83", "D"),
+    "Neural networks": ("#b2182b", "*"),
+}
+
+
 def fig_pareto_frontier():
     pt = json.load(open(MODELS_DIR / "v5_pareto_timing.json"))
     names = list(pt.keys())
@@ -122,28 +144,26 @@ def fig_pareto_frontier():
             frontier_r2.append(r)
             best_so_far = r
 
-    fig, ax = plt.subplots(figsize=(6.6, 4.6))
+    fig, ax = plt.subplots(figsize=(7.2, 4.8))
     ft = np.array(frontier_t + [times.max() * 1.3])
     fr = np.array(frontier_r2 + [frontier_r2[-1]])
     ax.fill_between(ft, 0, fr, step="post", color=GREEN, alpha=0.12,
                      label="Achievable region\n(non-dominated envelope)")
-    ax.step(ft, fr, where="post", color=GREEN, lw=1.6)
-    ax.scatter(times, r2, s=48, color=GRAY, edgecolor="black", linewidth=0.5, zorder=5, label="All 19 models")
-    label_offsets = {
-        "LightGBM": (-8, 10), "CatBoost": (-10, -16), "XGBoost": (10, -16),
-        "RandomForest": (6, 10), "AdaBoost": (-45, 8),
-    }
-    for n, (dx, dy) in label_offsets.items():
-        ax.annotate(n, (pt[n]["fit_time_s"], pt[n]["r2_mp_to_jarvis"]),
-                    fontsize=8.0, xytext=(dx, dy), textcoords="offset points",
-                    arrowprops=dict(arrowstyle="-", lw=0.6, color=GRAY))
+    ax.step(ft, fr, where="post", color=GREEN, lw=1.6, zorder=4)
+
+    for cat, (color, marker) in CATEGORY_STYLE.items():
+        idx = [i for i, n in enumerate(names) if MODEL_CATEGORY[n] == cat]
+        ms = 85 if marker == "*" else 55
+        ax.scatter(times[idx], r2[idx], s=ms, color=color, marker=marker,
+                   edgecolor="black", linewidth=0.5, zorder=5, label=cat)
+
     ax.set_xscale("log")
     ax.set_xlabel("Training wall-clock time (s), MP\u2192JARVIS fit", fontsize=10.5)
     ax.set_ylabel("Cross-database $R^2$", fontsize=10.5)
     ax.tick_params(labelsize=9.5)
     ax.set_title("Accuracy-vs-cost Pareto frontier, 19 composition-only models", fontsize=10.5)
-    ax.legend(loc="center left", bbox_to_anchor=(1.03, 0.5), frameon=False, fontsize=10.5,
-              handlelength=1.8, labelspacing=1.1)
+    ax.legend(loc="center left", bbox_to_anchor=(1.03, 0.5), frameon=False, fontsize=9.5,
+              handlelength=1.6, labelspacing=1.1, markerscale=1.1)
     save(fig, "fig9_pareto_frontier")
 
 
