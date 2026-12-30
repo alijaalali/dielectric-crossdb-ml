@@ -140,7 +140,7 @@ def build():
     divider(ax, cx, top - 1.9, col_w)
     inset_image(ax, cx, top - 3.6, col_w - 0.5, 2.6, FIG / "fig1_dataset_overview.png")
     divider(ax, cx, top - 5.0, col_w)
-    body_text(ax, cx, top - 5.45, "12,026 compounds used in the benchmark",
+    body_text(ax, cx, top - 5.45, "12,026 compounds\nused in the benchmark",
               fontsize=9.2, fontweight="bold")
     divider(ax, cx, top - 5.9, col_w)
     body_text(ax, cx, top - 6.9,
