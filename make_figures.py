@@ -61,10 +61,11 @@ def fig1():
     fig, axes = plt.subplots(1, 3, figsize=(6.5, 2.6))
 
     ax = axes[0]
-    ax.bar(["Materials\nProject", "JARVIS-DFT"], [len(mp), len(jv)], color=[BLUE, RED])
+    ax.bar(["MP", "JARVIS-DFT"], [len(mp), len(jv)], color=[BLUE, RED])
     ax.set_ylabel("Number of compounds")
     ax.set_title("(a) Dataset size")
     ax.set_ylim(0, 8600)
+    ax.tick_params(axis="x", labelsize=8.5)
     for i, v in enumerate([len(mp), len(jv)]):
         ax.text(i, v + 150, str(v), ha="center", fontsize=9)
 

@@ -51,7 +51,9 @@ def fig_sensitivity_cone():
     d = json.load(open(MODELS_DIR / "v5_sensitivity_grouped_permutation.json"))
     internal = d["in_distribution_mp_internal"]
     transfer = d["cross_database_mp_to_jarvis"]
-    props = sorted(set(internal) | set(transfer), key=lambda p: -internal.get(p, {}).get("mean_delta_mae", 0))[:10]
+    n_props = 8
+    props = sorted(set(internal) | set(transfer),
+                   key=lambda p: -internal.get(p, {}).get("mean_delta_mae", 0))[:n_props]
     conditions = ["In-distribution\n(MP-internal)", "Cross-database\n(MP\u2192JARVIS)"]
     vals = np.array([
         [internal[p]["mean_delta_mae"] for p in props],
@@ -59,7 +61,7 @@ def fig_sensitivity_cone():
     ])
     vals = np.clip(vals, 0, None)
 
-    fig = plt.figure(figsize=(7.2, 5.2))
+    fig = plt.figure(figsize=(7.6, 5.6))
     ax = fig.add_subplot(111, projection="3d")
     ax.computed_zorder = False
 
@@ -76,28 +78,31 @@ def fig_sensitivity_cone():
 
     colors = [BLUE, RED]
     vmax = vals.max()
-    radius = 0.30
-    y_pos = [0.0, 2.1]
-    x_scale = 1.35
+    radius = 0.28
+    y_pos = [0.0, 2.2]
+    x_scale = 1.8
     for ci, cond in enumerate(conditions):
         for pi, p in enumerate(props):
             h = vals[ci, pi] / vmax * 1.0
             xpos = pi * x_scale
             _cone(ax, xpos, y_pos[ci], h, radius, colors[ci])
-            label_h = h + 0.10 if h > 0.03 else 0.10
+            label_h = (h + 0.12) if h > 0.04 else 0.12
             ax.text(xpos, y_pos[ci], label_h, f"{vals[ci, pi]:.4f}", ha="center", va="bottom",
-                    fontsize=6.2, color="black", zorder=1000)
+                    fontsize=8.2, color="black", zorder=2000,
+                    bbox=dict(boxstyle="round,pad=0.15", facecolor="white",
+                              edgecolor="#bbbbbb", alpha=0.95, linewidth=0.6))
 
     ax.set_xticks([pi * x_scale for pi in range(len(props))])
-    ax.set_xticklabels([PROP_LABELS.get(p, p) for p in props], rotation=40, ha="right", fontsize=6.6)
+    ax.set_xticklabels([PROP_LABELS.get(p, p) for p in props], rotation=30, ha="right", fontsize=7.5)
     ax.set_yticks(y_pos)
-    ax.set_yticklabels(conditions, fontsize=7.5)
-    ax.set_ylim(-0.6, y_pos[-1] + 0.6)
-    ax.set_zlabel("Normalized mean $\\Delta$MAE\n(grouped permutation)", fontsize=7.5, labelpad=8)
-    ax.set_title("Grouped-permutation sensitivity, top 10 elemental-property\ngroups, "
+    ax.set_yticklabels(conditions, fontsize=8.5)
+    ax.set_ylim(-0.7, y_pos[-1] + 0.7)
+    ax.set_zlim(0, 1.3)
+    ax.set_zlabel("Normalized mean $\\Delta$MAE\n(grouped permutation)", fontsize=8, labelpad=9)
+    ax.set_title("Grouped-permutation sensitivity, top 8 elemental-property\ngroups, "
                  "in-distribution vs. cross-database (XGBoost, $\\log_{10}(\\varepsilon_{\\mathrm{total}})$)",
-                 fontsize=8.5)
-    ax.view_init(elev=16, azim=-50)
+                 fontsize=9)
+    ax.view_init(elev=42, azim=-40)
     save(fig, "fig8_sensitivity_cone")
 
 
@@ -117,26 +122,28 @@ def fig_pareto_frontier():
             frontier_r2.append(r)
             best_so_far = r
 
-    fig, ax = plt.subplots(figsize=(5.6, 4.3))
+    fig, ax = plt.subplots(figsize=(6.6, 4.6))
     ft = np.array(frontier_t + [times.max() * 1.3])
     fr = np.array(frontier_r2 + [frontier_r2[-1]])
     ax.fill_between(ft, 0, fr, step="post", color=GREEN, alpha=0.12,
                      label="Achievable region\n(non-dominated envelope)")
-    ax.step(ft, fr, where="post", color=GREEN, lw=1.4)
-    ax.scatter(times, r2, s=42, color=GRAY, edgecolor="black", linewidth=0.4, zorder=5, label="All 19 models")
+    ax.step(ft, fr, where="post", color=GREEN, lw=1.6)
+    ax.scatter(times, r2, s=48, color=GRAY, edgecolor="black", linewidth=0.5, zorder=5, label="All 19 models")
     label_offsets = {
         "LightGBM": (-8, 10), "CatBoost": (-10, -16), "XGBoost": (10, -16),
         "RandomForest": (6, 10), "AdaBoost": (-45, 8),
     }
     for n, (dx, dy) in label_offsets.items():
         ax.annotate(n, (pt[n]["fit_time_s"], pt[n]["r2_mp_to_jarvis"]),
-                    fontsize=6.8, xytext=(dx, dy), textcoords="offset points",
-                    arrowprops=dict(arrowstyle="-", lw=0.5, color=GRAY))
+                    fontsize=8.0, xytext=(dx, dy), textcoords="offset points",
+                    arrowprops=dict(arrowstyle="-", lw=0.6, color=GRAY))
     ax.set_xscale("log")
-    ax.set_xlabel("Training wall-clock time (s), MP\u2192JARVIS fit")
-    ax.set_ylabel("Cross-database $R^2$")
-    ax.set_title("Accuracy-vs-cost Pareto frontier, 19 composition-only models")
-    ax.legend(loc="center left", bbox_to_anchor=(1.02, 0.5), frameon=False, fontsize=8)
+    ax.set_xlabel("Training wall-clock time (s), MP\u2192JARVIS fit", fontsize=10.5)
+    ax.set_ylabel("Cross-database $R^2$", fontsize=10.5)
+    ax.tick_params(labelsize=9.5)
+    ax.set_title("Accuracy-vs-cost Pareto frontier, 19 composition-only models", fontsize=10.5)
+    ax.legend(loc="center left", bbox_to_anchor=(1.03, 0.5), frameon=False, fontsize=10.5,
+              handlelength=1.8, labelspacing=1.1)
     save(fig, "fig9_pareto_frontier")
 
 
