@@ -123,7 +123,7 @@ def fig_pareto_frontier():
     ax.fill_between(ft, 0, fr, step="post", color=GREEN, alpha=0.12,
                      label="Achievable region\n(non-dominated envelope)")
     ax.step(ft, fr, where="post", color=GREEN, lw=1.4)
-    ax.scatter(times, r2, s=42, color=GRAY, edgecolor="black", linewidth=0.4, zorder=5, label="All 18 models")
+    ax.scatter(times, r2, s=42, color=GRAY, edgecolor="black", linewidth=0.4, zorder=5, label="All 19 models")
     label_offsets = {
         "LightGBM": (-8, 10), "CatBoost": (-10, -16), "XGBoost": (10, -16),
         "RandomForest": (6, 10), "AdaBoost": (-45, 8),
@@ -135,7 +135,7 @@ def fig_pareto_frontier():
     ax.set_xscale("log")
     ax.set_xlabel("Training wall-clock time (s), MP\u2192JARVIS fit")
     ax.set_ylabel("Cross-database $R^2$")
-    ax.set_title("Accuracy-vs-cost Pareto frontier, 18 composition-only models")
+    ax.set_title("Accuracy-vs-cost Pareto frontier, 19 composition-only models")
     ax.legend(loc="center left", bbox_to_anchor=(1.02, 0.5), frameon=False, fontsize=8)
     save(fig, "fig9_pareto_frontier")
 
