@@ -1,0 +1,300 @@
+{
+  "in_distribution_mp_internal": {
+    "Number": {
+      "mean_delta_mae": 0.012519751318911112,
+      "std_delta_mae": 0.0012355532318501436
+    },
+    "MendeleevNumber": {
+      "mean_delta_mae": 0.012212922843962965,
+      "std_delta_mae": 0.0009981771530262105
+    },
+    "AtomicWeight": {
+      "mean_delta_mae": 0.005495638465630673,
+      "std_delta_mae": 0.000499216206623641
+    },
+    "MeltingT": {
+      "mean_delta_mae": 0.009659434569838282,
+      "std_delta_mae": 0.0005952345945345486
+    },
+    "Column": {
+      "mean_delta_mae": 0.0034548212055823895,
+      "std_delta_mae": 0.00045771444080716417
+    },
+    "Row": {
+      "mean_delta_mae": 0.008779641173535867,
+      "std_delta_mae": 0.0008921233335970867
+    },
+    "CovalentRadius": {
+      "mean_delta_mae": 0.009408793419731401,
+      "std_delta_mae": 0.0007485402186458968
+    },
+    "Electronegativity": {
+      "mean_delta_mae": 0.012803572691677732,
+      "std_delta_mae": 0.0015571149802716582
+    },
+    "NsValence": {
+      "mean_delta_mae": 0.0016573541523136697,
+      "std_delta_mae": 0.00019411460916123616
+    },
+    "NpValence": {
+      "mean_delta_mae": 0.008377304622032419,
+      "std_delta_mae": 0.000918573324653596
+    },
+    "NdValence": {
+      "mean_delta_mae": 0.004667458004799669,
+      "std_delta_mae": 0.0007135868079179991
+    },
+    "NfValence": {
+      "mean_delta_mae": 0.0011173425701368977,
+      "std_delta_mae": 0.000462864882570054
+    },
+    "NValence": {
+      "mean_delta_mae": 0.003759562273629982,
+      "std_delta_mae": 0.0007171246947913003
+    },
+    "NsUnfilled": {
+      "mean_delta_mae": 0.001067277659672536,
+      "std_delta_mae": 0.00015777673177098413
+    },
+    "NpUnfilled": {
+      "mean_delta_mae": 0.010402727097665654,
+      "std_delta_mae": 0.0011464113952437132
+    },
+    "NdUnfilled": {
+      "mean_delta_mae": 0.015100549950789785,
+      "std_delta_mae": 0.0006812375042191157
+    },
+    "NfUnfilled": {
+      "mean_delta_mae": 0.0001346861602331384,
+      "std_delta_mae": 0.00023084187820998718
+    },
+    "NUnfilled": {
+      "mean_delta_mae": 0.016982314721437373,
+      "std_delta_mae": 0.001256799471385174
+    },
+    "GSvolume_pa": {
+      "mean_delta_mae": 0.00763444721983691,
+      "std_delta_mae": 0.0004663062503848814
+    },
+    "GSbandgap": {
+      "mean_delta_mae": 0.004038412410944237,
+      "std_delta_mae": 0.0004847850633326147
+    },
+    "GSmagmom": {
+      "mean_delta_mae": 0.002424211898424991,
+      "std_delta_mae": 0.0004326279774197823
+    },
+    "SpaceGroupNumber": {
+      "mean_delta_mae": 0.005295441800605233,
+      "std_delta_mae": 0.0003816563204980698
+    }
+  },
+  "cross_database_mp_to_jarvis": {
+    "Number": {
+      "mean_delta_mae": 0.008305126963037718,
+      "std_delta_mae": 0.00055151972063045
+    },
+    "MendeleevNumber": {
+      "mean_delta_mae": 0.0007286539624291072,
+      "std_delta_mae": 0.0007728092515141596
+    },
+    "AtomicWeight": {
+      "mean_delta_mae": 0.0058545839415312245,
+      "std_delta_mae": 0.0007627043030798698
+    },
+    "MeltingT": {
+      "mean_delta_mae": 0.004100744863946568,
+      "std_delta_mae": 0.0004972204748649977
+    },
+    "Column": {
+      "mean_delta_mae": -0.0018370622956469767,
+      "std_delta_mae": 0.00025345297180113683
+    },
+    "Row": {
+      "mean_delta_mae": 0.004075144657010721,
+      "std_delta_mae": 0.0002930556319743619
+    },
+    "CovalentRadius": {
+      "mean_delta_mae": 0.0008094492137316501,
+      "std_delta_mae": 0.0004444240065579252
+    },
+    "Electronegativity": {
+      "mean_delta_mae": 0.0015613795516221884,
+      "std_delta_mae": 0.0007439667217135014
+    },
+    "NsValence": {
+      "mean_delta_mae": 0.0006986639650327503,
+      "std_delta_mae": 8.359133291048356e-05
+    },
+    "NpValence": {
+      "mean_delta_mae": 0.003986613631540317,
+      "std_delta_mae": 0.00032278386302245324
+    },
+    "NdValence": {
+      "mean_delta_mae": 0.002639385613050779,
+      "std_delta_mae": 0.0003359831437067131
+    },
+    "NfValence": {
+      "mean_delta_mae": 0.002457962281985429,
+      "std_delta_mae": 0.0003405451901694498
+    },
+    "NValence": {
+      "mean_delta_mae": 0.0037579306733302397,
+      "std_delta_mae": 0.0003851790687712264
+    },
+    "NsUnfilled": {
+      "mean_delta_mae": -0.00040888783070947845,
+      "std_delta_mae": 8.489317455033483e-05
+    },
+    "NpUnfilled": {
+      "mean_delta_mae": 0.0054576837349061495,
+      "std_delta_mae": 0.00046810194696906903
+    },
+    "NdUnfilled": {
+      "mean_delta_mae": 0.010699800807013358,
+      "std_delta_mae": 0.0007667033882171547
+    },
+    "NfUnfilled": {
+      "mean_delta_mae": -0.0006876090207212054,
+      "std_delta_mae": 9.091362034778336e-05
+    },
+    "NUnfilled": {
+      "mean_delta_mae": 0.006108868255480885,
+      "std_delta_mae": 0.000529084015451275
+    },
+    "GSvolume_pa": {
+      "mean_delta_mae": 0.0036541176717737713,
+      "std_delta_mae": 0.0004697036073967921
+    },
+    "GSbandgap": {
+      "mean_delta_mae": -0.00022904013646663778,
+      "std_delta_mae": 0.0002452944382313688
+    },
+    "GSmagmom": {
+      "mean_delta_mae": 0.0023011015812647528,
+      "std_delta_mae": 0.00023198802523252836
+    },
+    "SpaceGroupNumber": {
+      "mean_delta_mae": 0.0005256604624544442,
+      "std_delta_mae": 0.00021445950299828898
+    }
+  },
+  "high_correlation_pairs_gt_0.7": [
+    [
+      "MagpieData mean Number",
+      "MagpieData mean AtomicWeight",
+      0.9987873567081618
+    ],
+    [
+      "MagpieData mean Number",
+      "MagpieData mean Row",
+      0.962050103060199
+    ],
+    [
+      "MagpieData mean Number",
+      "MagpieData mean CovalentRadius",
+      0.7377435151963435
+    ],
+    [
+      "MagpieData mean Number",
+      "MagpieData mean NdValence",
+      0.7931649540868165
+    ],
+    [
+      "MagpieData mean Number",
+      "MagpieData mean NValence",
+      0.8405423363351989
+    ],
+    [
+      "MagpieData mean AtomicWeight",
+      "MagpieData mean Row",
+      0.9503644907389199
+    ],
+    [
+      "MagpieData mean AtomicWeight",
+      "MagpieData mean CovalentRadius",
+      0.7198814794130403
+    ],
+    [
+      "MagpieData mean AtomicWeight",
+      "MagpieData mean NdValence",
+      0.7852694220356891
+    ],
+    [
+      "MagpieData mean AtomicWeight",
+      "MagpieData mean NValence",
+      0.8432183914764138
+    ],
+    [
+      "MagpieData mean Column",
+      "MagpieData mean NsValence",
+      0.7030879148794867
+    ],
+    [
+      "MagpieData mean Column",
+      "MagpieData mean NpValence",
+      0.8483222109757147
+    ],
+    [
+      "MagpieData mean Column",
+      "MagpieData mean NsUnfilled",
+      -0.7163110470229729
+    ],
+    [
+      "MagpieData mean Row",
+      "MagpieData mean CovalentRadius",
+      0.8758017636005843
+    ],
+    [
+      "MagpieData mean Row",
+      "MagpieData mean NdValence",
+      0.7587314844317674
+    ],
+    [
+      "MagpieData mean Row",
+      "MagpieData mean NValence",
+      0.7355518867814319
+    ],
+    [
+      "MagpieData mean Row",
+      "MagpieData mean GSvolume_pa",
+      0.7146295352153723
+    ],
+    [
+      "MagpieData mean CovalentRadius",
+      "MagpieData mean Electronegativity",
+      -0.7332773926242306
+    ],
+    [
+      "MagpieData mean CovalentRadius",
+      "MagpieData mean GSvolume_pa",
+      0.8462226321466769
+    ],
+    [
+      "MagpieData mean Electronegativity",
+      "MagpieData mean NpValence",
+      0.764288851601312
+    ],
+    [
+      "MagpieData mean Electronegativity",
+      "MagpieData mean SpaceGroupNumber",
+      -0.7453495500430201
+    ],
+    [
+      "MagpieData mean NsValence",
+      "MagpieData mean NsUnfilled",
+      -0.9715518822386908
+    ],
+    [
+      "MagpieData mean NpValence",
+      "MagpieData mean SpaceGroupNumber",
+      -0.7775854785368898
+    ],
+    [
+      "MagpieData mean NdValence",
+      "MagpieData mean NValence",
+      0.8733514849906663
+    ]
+  ],
+  "note": "Grouped permutation importance (mean delta MAE over 10 repeats per elemental-property group, each group = its 6 Magpie statistic columns shuffled together). Reported as model sensitivity under this sampling design, not as a physical causal attribution; correlated property groups (listed above) violate the independence assumption of a naive Sobol decomposition, which is why a grouped, model-based permutation measure is used instead of Sobol indices."
+}

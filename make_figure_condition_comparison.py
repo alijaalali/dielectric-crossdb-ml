@@ -40,7 +40,7 @@ ax.set_xticklabels(order, rotation=20, ha="right")
 ax.set_ylabel("$R^2$")
 ax.set_title("Every model's cross-database $R^2$ falls well below its own\n"
              "in-distribution $R^2$ (GaussianProcess capped at n=1500 train)")
-ax.legend(frameon=False, fontsize=8.5, ncol=2)
+ax.legend(frameon=False, fontsize=8.5, ncol=2, loc="upper center", bbox_to_anchor=(0.5, -0.18))
 fig.tight_layout()
 fig.savefig(FIG / "fig7_fourcondition_benchmark.pdf")
 fig.savefig(FIG / "fig7_fourcondition_benchmark.png", bbox_inches="tight", dpi=300)

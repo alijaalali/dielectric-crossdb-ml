@@ -1,0 +1,51 @@
+{
+  "family_counts": {
+    "Oxide": 3415,
+    "Halide": 1446,
+    "Chalcogenide": 1266,
+    "Pnictide": 888,
+    "Other": 305
+  },
+  "results": {
+    "Oxide": {
+      "n_test": 3415,
+      "n_train": 3905,
+      "leave_family_out_mae": 0.18135554409470273,
+      "leave_family_out_r2": 0.3334645058118695,
+      "matched_random_split_mae": 0.14690069640358752,
+      "matched_random_split_r2": 0.5254866606458586
+    },
+    "Halide": {
+      "n_test": 1446,
+      "n_train": 5874,
+      "leave_family_out_mae": 0.2100785659144977,
+      "leave_family_out_r2": 0.16768844775372516,
+      "matched_random_split_mae": 0.1482169374016822,
+      "matched_random_split_r2": 0.46396335914863274
+    },
+    "Chalcogenide": {
+      "n_test": 1266,
+      "n_train": 6054,
+      "leave_family_out_mae": 0.17820675827137344,
+      "leave_family_out_r2": 0.4216011367947563,
+      "matched_random_split_mae": 0.12584159141466095,
+      "matched_random_split_r2": 0.6484801757563692
+    },
+    "Pnictide": {
+      "n_test": 888,
+      "n_train": 6432,
+      "leave_family_out_mae": 0.1548459235806114,
+      "leave_family_out_r2": 0.3984179984855678,
+      "matched_random_split_mae": 0.13878586125550982,
+      "matched_random_split_r2": 0.505128387334291
+    },
+    "Other": {
+      "n_test": 305,
+      "n_train": 7015,
+      "leave_family_out_mae": 0.21917042252495414,
+      "leave_family_out_r2": 0.5530316820016099,
+      "matched_random_split_mae": 0.14813010173630736,
+      "matched_random_split_r2": 0.753507993773084
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "ensemble": {
+    "spearman_uncertainty_vs_abs_error": 0.23009179348669845,
+    "coverage_at_90pct_nominal_z1.645": 0.3778155546111347,
+    "coverage_at_95pct_nominal_z1.96": 0.4349766255843604,
+    "mean_predicted_std": 0.05375165956956555
+  },
+  "gaussian_process": {
+    "spearman_uncertainty_vs_abs_error": 0.040616212219900874,
+    "coverage_at_90pct_nominal_z1.645": 0.8431789205269868,
+    "coverage_at_95pct_nominal_z1.96": 0.8733531661708457,
+    "mean_predicted_std": 0.25790139697956443
+  },
+  "note": "Coverage is the calibration check (does the nominal interval actually contain the true value at the stated rate); the Spearman correlation with absolute error is a separate ranking/usefulness check (does higher predicted uncertainty track higher error), and the two are not interchangeable -- a method can rank well without being calibrated, or vice versa."
+}

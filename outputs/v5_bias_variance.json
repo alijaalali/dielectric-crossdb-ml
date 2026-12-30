@@ -1,0 +1,42 @@
+{
+  "mp_to_jarvis_transfer": {
+    "near_metallic": {
+      "n": 450,
+      "bias2_mean": 0.7068962960126854,
+      "variance_mean": 0.005155029551338156,
+      "mse_mean": 0.7120513255640235
+    },
+    "non_near_metallic": {
+      "n": 4256,
+      "bias2_mean": 0.09427371451304484,
+      "variance_mean": 0.0041960401529258645,
+      "mse_mean": 0.0984697546659707
+    },
+    "all": {
+      "n": 4706,
+      "bias2_mean": 0.1528542843547019,
+      "variance_mean": 0.004287741221622323,
+      "mse_mean": 0.15714202557632426
+    }
+  },
+  "jarvis_internal": {
+    "near_metallic": {
+      "n": 82,
+      "bias2_mean": 0.3316677744579954,
+      "variance_mean": 0.029393788048331232,
+      "mse_mean": 0.3610615625063266
+    },
+    "non_near_metallic": {
+      "n": 860,
+      "bias2_mean": 0.08858375677534099,
+      "variance_mean": 0.009751342750498748,
+      "mse_mean": 0.09833509952583976
+    },
+    "all": {
+      "n": 942,
+      "bias2_mean": 0.10974393665854446,
+      "variance_mean": 0.011461194676637032,
+      "mse_mean": 0.12120513133518147
+    }
+  }
+}

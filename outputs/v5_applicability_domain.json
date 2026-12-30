@@ -1,0 +1,9 @@
+{
+  "domain_classifier_auc_5fold_mean": 0.6936939947764214,
+  "domain_classifier_auc_5fold_std": 0.009382416420269575,
+  "note_domain_auc": "AUC near 0.5 means MP and JARVIS feature distributions are not linearly separable by a domain classifier; near 1.0 means they are easily told apart.",
+  "nn_distance_vs_abs_error_spearman_rho": 0.15375741117094868,
+  "nn_distance_vs_abs_error_spearman_p": 2.731383320985867e-26,
+  "nn_distance_mean": 1.5853629363357231,
+  "nn_distance_median": 2.384185791015625e-07
+}

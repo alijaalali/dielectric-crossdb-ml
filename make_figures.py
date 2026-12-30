@@ -1,4 +1,4 @@
-# Figure generation for the dielectric cross-database ML manuscript.
+# Figure generation for the dielectric cross-database ML study.
 import json
 from pathlib import Path
 
@@ -37,7 +37,7 @@ PURPLE = "#762a83"
 
 
 def save(fig, name):
-    fig.savefig(FIG / f"{name}.pdf")
+    fig.savefig(FIG / f"{name}.pdf", bbox_inches="tight")
     fig.savefig(FIG / f"{name}.png", bbox_inches="tight", dpi=300)
     plt.close(fig)
     print(f"saved {name}")
@@ -76,7 +76,9 @@ def fig1():
     ax.set_ylabel("Probability density")
     ax.set_title("(b) Total dielectric constant")
     ax.set_ylim(0, 2.1)
-    ax.legend(frameon=False, fontsize=8, loc="upper right")
+    # Legend omitted here (redundant with panel (c), same MP/JARVIS color
+    # code for the whole figure, and an outside legend anchored to this
+    # panel would otherwise land inside panel (c)'s plotting area).
 
     ax = axes[2]
     ax.scatter(mp["e_electronic"], mp["e_ionic"], s=4, alpha=0.3, color=BLUE, label="MP")
@@ -87,9 +89,9 @@ def fig1():
     ax.set_ylabel(r"$\varepsilon_{\mathrm{ionic}} + 0.01$")
     ax.set_ylim(0.01, 3e3)
     ax.set_title("(c) Electronic vs. ionic")
-    ax.legend(frameon=False, fontsize=8.5, markerscale=3, loc="lower right")
+    ax.legend(frameon=False, fontsize=8.5, markerscale=3, loc="center left", bbox_to_anchor=(1.02, 0.5))
 
-    fig.tight_layout()
+    fig.tight_layout(w_pad=2.2)
     save(fig, "fig1_dataset_overview")
 
 
@@ -130,7 +132,7 @@ def fig3():
     ax.set_ylabel(r"$R^2$ (log$_{10}$ scale)")
     ax.set_title("(a) Transfer accuracy by target")
     ax.set_ylim(-0.25, 1.05)
-    ax.legend(frameon=False, fontsize=8.5, ncol=2, loc="upper right")
+    ax.legend(frameon=False, fontsize=8.5, ncol=1, loc="center left", bbox_to_anchor=(1.02, 0.5))
 
     ax = axes[1]
     for i, (cond, lab, col) in enumerate(zip(conditions, cond_labels, colors)):
@@ -169,7 +171,7 @@ def fig4():
     ax.set_ylabel(r"Mean $|$residual$|$, log$_{10}$ scale")
     ax.set_title("(a) Transfer error vs. band gap")
     ax.set_ylim(0, 0.8)
-    ax.legend(frameon=False, fontsize=8.5)
+    ax.legend(frameon=False, fontsize=8.5, loc="center left", bbox_to_anchor=(1.02, 0.5))
     ax.tick_params(axis="x", rotation=30)
 
     ax = axes[1]
@@ -203,7 +205,7 @@ def fig5():
                label="MP-internal baseline")
     ax.set_xlabel(r"$R^2$, MP $\to$ JARVIS, log$_{10}(\varepsilon_{\mathrm{total}})$")
     ax.set_title("Transfer degradation persists across\ncomposition-only models")
-    ax.legend(frameon=False, fontsize=8.5, loc="lower right")
+    ax.legend(frameon=False, fontsize=8.5, loc="center left", bbox_to_anchor=(1.02, 0.5))
     fig.tight_layout()
     save(fig, "fig5_multimodel_benchmark")
 
@@ -222,7 +224,7 @@ def fig6():
     ax.set_xlabel(r"Residual, $\log_{10}(\varepsilon_{\mathrm{total}})$ (predicted $-$ true)")
     ax.set_ylabel("Count")
     ax.set_title("A constant offset does not explain\nthe MP→JARVIS transfer gap")
-    ax.legend(frameon=False, fontsize=8.5)
+    ax.legend(frameon=False, fontsize=8.5, loc="center left", bbox_to_anchor=(1.02, 0.5))
     fig.tight_layout()
     save(fig, "fig6_offset_correction_test")
 
